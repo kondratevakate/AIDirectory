@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import * as d3 from 'd3'
+import { select, zoom, pointer, zoomIdentity } from 'd3'
 import styles from './page.module.css'
 
 interface MapOrg {
@@ -80,11 +80,10 @@ export default function D3Map({ orgs }: D3MapProps) {
     if (!containerRef.current || orgs.length === 0) return
 
     // Clear any existing SVG
-    d3.select(containerRef.current).select('svg').remove()
+    select(containerRef.current).select('svg').remove()
 
     // Create SVG
-    const svg = d3
-      .select(containerRef.current)
+    const svg = select(containerRef.current)
       .append('svg')
       .attr('width', '100%')
       .attr('height', '100%')
@@ -105,8 +104,7 @@ export default function D3Map({ orgs }: D3MapProps) {
     const maxZoom = isMobile ? 25 : 8
 
     // Set up zoom behavior
-    const zoom = d3
-      .zoom<SVGSVGElement, unknown>()
+    const zoomBehavior = zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.5, maxZoom])
       .on('zoom', event => {
         const newX = event.transform.x + offsetX
@@ -119,7 +117,7 @@ export default function D3Map({ orgs }: D3MapProps) {
         setTooltip(t => ({ ...t, visible: false }))
       })
 
-    svg.call(zoom)
+    svg.call(zoomBehavior)
 
     // Add background image
     svgGroup
@@ -321,7 +319,7 @@ export default function D3Map({ orgs }: D3MapProps) {
       // Tooltip events
       linkEl
         .on('mouseenter', event => {
-          const [mouseX, mouseY] = d3.pointer(event, document.body)
+          const [mouseX, mouseY] = pointer(event, document.body)
           setTooltip({
             visible: true,
             x: mouseX + 10,
@@ -331,7 +329,7 @@ export default function D3Map({ orgs }: D3MapProps) {
           })
         })
         .on('mousemove', event => {
-          const [mouseX, mouseY] = d3.pointer(event, document.body)
+          const [mouseX, mouseY] = pointer(event, document.body)
           setTooltip(t => ({
             ...t,
             x: mouseX + 10,
@@ -350,24 +348,27 @@ export default function D3Map({ orgs }: D3MapProps) {
 
     if (zoomIn) {
       zoomIn.onclick = () => {
-        svg.transition().duration(300).call(zoom.scaleBy, 1.5)
+        svg.transition().duration(300).call(zoomBehavior.scaleBy, 1.5)
       }
     }
     if (zoomOut) {
       zoomOut.onclick = () => {
-        svg.transition().duration(300).call(zoom.scaleBy, 0.75)
+        svg.transition().duration(300).call(zoomBehavior.scaleBy, 0.75)
       }
     }
     if (recenter) {
       recenter.onclick = () => {
-        svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity)
+        svg
+          .transition()
+          .duration(500)
+          .call(zoomBehavior.transform, zoomIdentity)
       }
     }
 
     const container = containerRef.current
     return () => {
       if (container) {
-        d3.select(container).select('svg').remove()
+        select(container).select('svg').remove()
       }
     }
   }, [orgs])

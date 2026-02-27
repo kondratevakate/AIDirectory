@@ -3,9 +3,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { siteConfig, getSectionConfig } from '@/config/site'
 import { fetchAirtableRecords } from '@/lib/airtable'
-import LastUpdated from '@/components/LastUpdated'
+import LastUpdatedServer from '@/components/LastUpdatedServer'
 import FeaturedCard from '@/components/FeaturedCard'
 import DirectoryPageClient from '@/components/DirectoryPageClient'
+
+/** ISR: revalidate every 5 minutes */
+export const revalidate = 300
 
 interface PageProps {
   params: Promise<{ section: string }>
@@ -46,8 +49,8 @@ export default async function SectionPage({ params }: PageProps) {
     <div className="container-default">
       <h1 className="padding-top-56px padding-bottom-8px">{config.name}</h1>
 
-      <LastUpdated
-        apiEndpoint={`/api/last-updated/${config.slug}`}
+      <LastUpdatedServer
+        config={config}
         className="paragraph-small color-teal-300 margin-bottom-40px"
       />
 

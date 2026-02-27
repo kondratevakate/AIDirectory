@@ -900,7 +900,29 @@ label {
 }
 
 /* ===============================
-   13. MEDIA QUERIES
+   13. SKELETON LOADING
+   =============================== */
+
+@keyframes skeleton-pulse {
+  0% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.skeleton {
+  background: var(--teal-700);
+  border-radius: 8px;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* ===============================
+   14. MEDIA QUERIES
    =============================== */
 
 /* tablet and smaller */
