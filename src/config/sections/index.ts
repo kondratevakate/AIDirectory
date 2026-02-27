@@ -1,0 +1,7 @@
+export { jobsConfig } from './jobs'
+export { communitiesConfig } from './communities'
+export { fundingConfig } from './funding'
+export { advisorsConfig } from './advisors'
+export { projectsConfig } from './projects'
+export { selfStudyConfig } from './self-study'
+export { mediaChannelsConfig } from './media-channels'
