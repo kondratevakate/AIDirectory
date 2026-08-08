@@ -10,34 +10,9 @@ import {
   useState,
 } from 'react'
 import styles from './Navigation.module.css'
+import { siteConfig, getNavItems } from '@/config/site'
 
-const allNavItems = [
-  {
-    href: '/events-and-training',
-    label: 'Events & training',
-    icon: 'calendar.svg',
-    count: 48,
-  },
-  { href: '/map', label: 'Field map', icon: 'map.svg', count: 323 },
-  { href: '/communities', label: 'Communities', icon: 'globe.svg', count: 196 },
-  { href: '/self-study', label: 'Self-study', icon: 'book.svg', count: 25 },
-  { href: '/jobs', label: 'Jobs', icon: 'briefcase.svg', count: 327 },
-  { href: '/funding', label: 'Funding', icon: 'coins.svg', count: 49 },
-  {
-    href: '/media-channels',
-    label: 'Media channels',
-    icon: 'megaphone.svg',
-    count: 75,
-  },
-  { href: '/advisors', label: 'Advisors', icon: 'person.svg', count: 20 },
-  {
-    href: '/projects',
-    label: 'Volunteer projects',
-    icon: 'clipboard.svg',
-    count: 33,
-  },
-  { href: '/donation-guide', label: 'Donation guide', icon: 'heart.svg' },
-]
+const allNavItems = getNavItems()
 
 const MIN_OVERFLOW = 4
 
@@ -190,8 +165,8 @@ export default function Navigation() {
         <div className={styles['nav-container']}>
           <Link href="/" className="padding-right-24px">
             <Image
-              src="/images/logo.svg"
-              alt="AI Safety logo"
+              src={siteConfig.logo}
+              alt={`${siteConfig.name} logo`}
               width={139}
               height={24}
               className="block"
@@ -282,8 +257,8 @@ export default function Navigation() {
         <div className={styles['mobile-menu-header']}>
           <Link href="/" onClick={() => setIsMenuOpen(false)}>
             <Image
-              src="/images/logo.svg"
-              alt="AI Safety logo"
+              src={siteConfig.logo}
+              alt={`${siteConfig.name} logo`}
               width={139}
               height={24}
               className="block"
